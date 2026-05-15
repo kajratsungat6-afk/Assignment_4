@@ -1,0 +1,52 @@
+#include <iostream>
+#include <vector>
+#include <map>
+using namespace std;
+
+class Graph {
+private:
+    map<char, vector<pair<char, int>>> adj;
+
+public:
+    void add_vertex(char v) {
+        adj[v];
+    }
+
+    void add_edge(char u, char v, int weight) {
+        adj[u].push_back({v, weight});
+        adj[v].push_back({u, weight});
+    }
+
+    void printAdjacencyList() {
+        cout << "Adjacency List:\n";
+
+        for (auto node : adj) {
+            cout << node.first << " -> ";
+
+            for (auto edge : node.second) {
+                cout << "(" << edge.first << ", " << edge.second << ") ";
+            }
+
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    Graph g;
+
+    g.add_vertex('A');
+    g.add_vertex('B');
+    g.add_vertex('C');
+    g.add_vertex('D');
+    g.add_vertex('E');
+
+    g.add_edge('B', 'A', 15);
+    g.add_edge('C', 'B', 6);
+    g.add_edge('D', 'C', 11);
+    g.add_edge('E', 'C', 10);
+
+    g.printAdjacencyList();
+
+    return 0;
+}
